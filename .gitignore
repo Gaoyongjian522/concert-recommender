@@ -1,0 +1,83 @@
+# ============================================================
+# 演唱会门票个性化推荐系统 — Git 忽略规则
+# 目标：仓库只保留源码与文档，体积控制在 5 MB 以内
+# ============================================================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.pyo
+*$py.class
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+.eggs/
+venv/
+.venv/
+env/
+ENV/
+pip-log.txt
+
+# ---------- Node / 前端 ----------
+node_modules/
+dist/
+dist-web/
+.vite/
+*.local
+
+# ---------- 环境变量与密钥（关键：禁止上传）----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets.json
+
+# ---------- 数据库与备份 ----------
+*.db
+*.db.bak*
+*.db-journal
+*.sqlite
+*.sqlite3
+# 建表脚本需要保留
+!schema.sql
+
+# ---------- 图片素材（体积大 + 第三方版权）----------
+# 海报共 1888 张 245 MB，来源为票务平台，不适合公开分发
+frontend/public/posters/
+# 深度学习风格化底版 17 张 33 MB
+backend/assets/
+# 如需本地运行，按 README「素材准备」一节运行抓取脚本重新生成
+
+# ---------- 第三方二进制 ----------
+tools/*.exe
+tools/*.zip
+tools/*.7z
+tools/*.tar.gz
+
+# ---------- 开发期临时截图（界面调试产物，非交付物）----------
+tools/*.png
+tools/*.jpg
+tools/*.jpeg
+
+# ---------- 临时与历史备份 ----------
+_backup_*/
+_backup*
+*.bak
+*.bak.*
+src.bak.*
+*.tmp
+*.log
+logs/
+
+# ---------- 编辑器与系统文件 ----------
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 本地工具内部状态 ----------
+.workbuddy/

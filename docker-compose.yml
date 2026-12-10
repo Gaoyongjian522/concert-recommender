@@ -1,0 +1,42 @@
+# 一键拉起 MySQL（生产数据库）+ phpMyAdmin（可选可视化管理）。
+# 后端服务请在 backend 目录本地运行：uvicorn app.main:app --reload --port 8000
+# 前端请在 frontend 目录本地运行：npm install && npm run dev
+#
+# 使用：
+#   docker compose up -d mysql
+# 然后修改 backend/.env 的 DATABASE_URL 为：
+#   mysql+pymysql://concert:concert123@localhost:3306/concert_rec
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: concert_rec_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: concert_rec
+      MYSQL_USER: concert
+      MYSQL_PASSWORD: concert123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pconcert123"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: concert_rec_pma
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: concert
+      PMA_PASSWORD: concert123
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+
+volumes:
+  mysql_data:

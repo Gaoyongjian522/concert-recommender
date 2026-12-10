@@ -1,0 +1,75 @@
+/* ===================================================================
+   全局主题 —— 浅色票务风（对标大麦）
+   说明：旧变量名 --neon-pink / --neon-purple 保留并重新指向玫红系，
+   这样即使子页面仍有引用，也不会再出现紫色。
+   =================================================================== */
+:root {
+  /* 底板 */
+  --bg: #f5f5f7;          /* 页面浅灰底 */
+  --bg1: #ffffff;
+  --bg2: #f5f5f7;
+
+  /* 文字 */
+  --text: #1a1a1a;        /* 主文字 */
+  --muted: #8a8a99;       /* 次要文字 */
+
+  /* 卡片 */
+  --card-bg: #ffffff;
+  --card-border: #ececf0;
+
+  /* 品牌色（大麦同款玫红） */
+  --brand: #ff2d55;
+  --brand-dark: #e01e46;
+  --brand-soft: #fff0f3;
+
+  /* 兼容旧变量：全部映射到红色系，杜绝紫色残留 */
+  --neon-pink: #ff2d55;
+  --neon-purple: #ff5c7a;
+  --neon-cyan: #ff8fa3;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* 点击波纹特效（浅底下用淡黑，避免看不清） */
+.ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.12);
+  transform: scale(0);
+  animation: ripple 0.6s ease-out;
+  pointer-events: none;
+}
+@keyframes ripple { to { transform: scale(2.4); opacity: 0; } }
+
+/* 页面切换动画 */
+.page-enter-active, .page-leave-active { transition: all 0.35s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.page-enter-from { opacity: 0; transform: translateY(22px); }
+.page-leave-to { opacity: 0; transform: translateY(-12px); }
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f0f0f3; }
+::-webkit-scrollbar-thumb { background: #d5d5dd; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #bbbbc6; }
+
+/* 通用按钮：红底白字（白字只在此类按钮上保留） */
+.btn {
+  border: none; cursor: pointer; color: #fff; font-weight: 600; padding: 10px 18px; border-radius: 8px;
+  background: var(--brand);
+  box-shadow: 0 4px 14px rgba(255, 45, 85, 0.28); transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+  display: inline-block;
+}
+.btn:hover { background: var(--brand-dark); transform: translateY(-1px); box-shadow: 0 8px 22px rgba(255, 45, 85, 0.32); }
+
+/* 演出卡片网格 */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; margin-top: 18px; }

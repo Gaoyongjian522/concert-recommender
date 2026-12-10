@@ -1,0 +1,64 @@
+{
+ "last_sync_at": "2026-12-01T18:55:52",
+ "last_report": {
+  "expired": 0,
+  "seed_inserted": 0,
+  "seed_updated": 2,
+  "crawl": {
+   "scanned": 149,
+   "searched": 54,
+   "targeted": 45,
+   "detail_ok": 36,
+   "detail_fail": 4,
+   "pages": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "candidates": 203,
+   "budget_hit": false
+  },
+  "crawl_inserted": 17,
+  "crawl_updated": 19,
+  "probe_cities": [
+   "郑州",
+   "东莞",
+   "青岛",
+   "合肥",
+   "佛山",
+   "沈阳",
+   "大连",
+   "哈尔滨"
+  ],
+  "probe_inserted": 33,
+  "ticketmaster_inserted": 0,
+  "ticketmaster_enabled": false,
+  "legacy_inserted": 0,
+  "city_keywords": [
+   "深圳",
+   "成都",
+   "杭州",
+   "重庆",
+   "西安",
+   "武汉"
+  ],
+  "artist_keywords": [
+   "黄龄",
+   "《海的方向》声音玩具2027澳新",
+   "《漂洋过海来看你》经典金曲演唱会"
+  ],
+  "official_posters": 6,
+  "posters_made": 50,
+  "total_concerts": 801,
+  "duration_sec": 355.4,
+  "new_total": 50
+ },
+ "page_cursor": 19,
+ "city_cursor": 6,
+ "sync_count": 30,
+ "city_kw_cursor": 12,
+ "artist_kw_cursor": 17
+}
