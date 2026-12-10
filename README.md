@@ -89,6 +89,18 @@ python -m scripts.import_real_concerts   # 导入真实演出数据（需联网�
 
 表结构见 `backend/schema.sql`。
 
+## 安全提示
+
+`backend/.env` 已被 `.gitignore` 排除，请勿提交。对外部署前务必修改以下默认值：
+
+| 配置项 | 当前默认 | 处理方式 |
+|---|---|---|
+| `ADMIN_PASSWORD` | `admin123`（仅本地演示） | 改为强密码 |
+| `SECRET_KEY` | 示例占位符 | 替换为随机字符串 |
+| `VOLCENGINE_ARK_API_KEY` / `TICKETMASTER_API_KEY` | 空 | 按需在 `.env` 中填写，勿写入源码 |
+
+所有密钥均通过环境变量读取，代码中无硬编码凭据。
+
 ## 主要 API
 
 | 方法 | 路径 | 说明 |
